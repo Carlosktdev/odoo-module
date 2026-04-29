@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Quotation list view: color decorations + Days Left column -->
+    <record id="view_quotation_tree_traffic_light" model="ir.ui.view">
+        <field name="name">sale.order.quotation.list.traffic.light</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">expiry_status in ('urgent', 'expired')</attribute>
+                <attribute name="decoration-warning">expiry_status == 'soon'</attribute>
+                <attribute name="decoration-success">expiry_status == 'ok'</attribute>
+            </xpath>
+            <!-- Hidden fields required for decoration expressions -->
+            <xpath expr="//list" position="inside">
+                <field name="expiry_status" column_invisible="1"/>
+            </xpath>
+            <!-- Days Left column next to validity_date -->
+            <xpath expr="//field[@name='validity_date']" position="after">
+                <field name="days_to_expire" optional="show" string="Days Left"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Orders list view: same decorations -->
+    <record id="view_order_tree_traffic_light" model="ir.ui.view">
+        <field name="name">sale.order.list.traffic.light</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">expiry_status in ('urgent', 'expired')</attribute>
+                <attribute name="decoration-warning">expiry_status == 'soon'</attribute>
+                <attribute name="decoration-success">expiry_status == 'ok'</attribute>
+            </xpath>
+            <xpath expr="//list" position="inside">
+                <field name="expiry_status" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search view: quick filters for expiry status -->
+    <record id="view_sales_order_filter_traffic_light" model="ir.ui.view">
+        <field name="name">sale.order.search.traffic.light</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator/>
+                <filter
+                    name="filter_expired"
+                    string="Expired Quotations"
+                    domain="[
+                        ('state', 'in', ['draft', 'sent']),
+                        ('validity_date', '!=', False),
+                        ('validity_date', '&lt;', context_today().strftime('%Y-%m-%d'))
+                    ]"/>
+                <filter
+                    name="filter_expiring_urgent"
+                    string="Expiring in 3 Days"
+                    domain="[
+                        ('state', 'in', ['draft', 'sent']),
+                        ('validity_date', '!=', False),
+                        ('validity_date', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                        ('validity_date', '&lt;=', (context_today() + relativedelta(days=3)).strftime('%Y-%m-%d'))
+                    ]"/>
+                <filter
+                    name="filter_expiring_soon"
+                    string="Expiring in 7 Days"
+                    domain="[
+                        ('state', 'in', ['draft', 'sent']),
+                        ('validity_date', '!=', False),
+                        ('validity_date', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                        ('validity_date', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))
+                    ]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

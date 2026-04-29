@@ -1,0 +1,21 @@
+{
+    'name': 'Quotation Traffic Light',
+    'version': '18.0.1.0.0',
+    'summary': 'Color-code quotations by expiry date',
+    'description': 'See static/description/index.html',
+    'author': 'Carlos Fernandez',
+    'website': 'https://www.ticteams.com',
+    'license': 'OPL-1',
+    'category': 'Sales/Sales',
+    'depends': ['sale'],
+    'data': [
+        'views/sale_order_views.xml',
+    ],
+    'images': ['static/description/banner.png'],
+    'price': 9.99,
+    'currency': 'EUR',
+    'support': 'carlos.ktdev@gmail.com',
+    'installable': True,
+    'application': False,
+    'auto_install': False,
+}

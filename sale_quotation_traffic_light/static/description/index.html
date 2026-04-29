@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 { color: #017e84; }
+        h2 { color: #017e84; border-bottom: 2px solid #017e84; padding-bottom: 6px; margin-top: 40px; }
+        .highlight-box {
+            background: #f0f8f8;
+            border-left: 4px solid #017e84;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            flex: 1 1 260px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+        }
+        .feature-card h3 { margin-top: 0; color: #555; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            color: #fff;
+            margin: 4px 2px;
+        }
+        .badge-green  { background: #28a745; }
+        .badge-yellow { background: #ffc107; color: #333; }
+        .badge-red    { background: #dc3545; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        th { background: #017e84; color: #fff; padding: 10px 14px; text-align: left; }
+        td { padding: 9px 14px; border-bottom: 1px solid #eee; }
+        tr:nth-child(even) td { background: #f9f9f9; }
+        ul li { margin-bottom: 6px; }
+        .no-config { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 6px; padding: 14px 18px; }
+    </style>
+</head>
+<body>
+
+<h1>Quotation Traffic Light</h1>
+
+<div class="highlight-box">
+    <strong>Never lose a deal to an expired quotation again.</strong><br/>
+    Quotation Traffic Light instantly color-codes your quotation list by expiry date so your
+    sales team always knows which quotes need immediate attention — no extra clicks required.
+</div>
+
+<h2>How It Works</h2>
+
+<p>
+    The module adds a visual traffic-light system directly to the Odoo quotation and sales order
+    list views. Each row is automatically colored based on the remaining days until the quotation expires:
+</p>
+
+<table>
+    <tr>
+        <th>Color</th>
+        <th>Status</th>
+        <th>Condition</th>
+    </tr>
+    <tr>
+        <td><span class="badge badge-green">Green</span></td>
+        <td>Valid</td>
+        <td>More than 7 days remaining</td>
+    </tr>
+    <tr>
+        <td><span class="badge badge-yellow">Yellow</span></td>
+        <td>Expiring Soon</td>
+        <td>4 – 7 days remaining</td>
+    </tr>
+    <tr>
+        <td><span class="badge badge-red">Red</span></td>
+        <td>Urgent / Expired</td>
+        <td>0 – 3 days remaining or already expired</td>
+    </tr>
+    <tr>
+        <td>Default</td>
+        <td>No Expiry</td>
+        <td>No validity date set, or order already confirmed/cancelled</td>
+    </tr>
+</table>
+
+<h2>Key Features</h2>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>Instant Visual Priority</h3>
+        <p>
+            Color-coded rows in both the <strong>Quotations</strong> and <strong>Sales Orders</strong>
+            list views. Your team sees the urgency at a glance without opening each record.
+        </p>
+    </div>
+    <div class="feature-card">
+        <h3>Days Left Column</h3>
+        <p>
+            An optional <strong>Days Left</strong> column appears next to the validity date,
+            showing the exact number of days remaining. Toggle it on or off from the column menu.
+        </p>
+    </div>
+    <div class="feature-card">
+        <h3>Smart Quick Filters</h3>
+        <p>
+            Three ready-to-use filters added to the search bar:
+            <em>Expired Quotations</em>, <em>Expiring in 3 Days</em>, and
+            <em>Expiring in 7 Days</em>. Always based on today's date.
+        </p>
+    </div>
+    <div class="feature-card">
+        <h3>Zero Configuration</h3>
+        <p>
+            Install and it just works. No settings to configure, no activation keys,
+            no third-party services required.
+        </p>
+    </div>
+</div>
+
+<h2>Installation</h2>
+
+<div class="no-config">
+    <strong>No setup required.</strong> Simply install the module from the Apps menu and the
+    traffic light colors will appear immediately in your Quotations list view.
+</div>
+
+<ol>
+    <li>Go to <strong>Apps</strong> in your Odoo instance.</li>
+    <li>Search for <strong>"Quotation Traffic Light"</strong>.</li>
+    <li>Click <strong>Install</strong>.</li>
+    <li>Open <strong>Sales → Quotations</strong> — the colors are already active.</li>
+</ol>
+
+<h2>Compatibility</h2>
+
+<ul>
+    <li>Odoo <strong>18.0</strong> (Community and Enterprise)</li>
+    <li>Requires the <strong>Sales</strong> module</li>
+    <li>No additional Python packages needed</li>
+</ul>
+
+<h2>Support</h2>
+
+<p>
+    For questions or issues, please contact us via the support email listed on the module page.
+    We aim to respond within 1 business day.
+</p>
+
+</body>
+</html>
